@@ -1,0 +1,20 @@
+---
+- name: Sample IOS playbook to retrieve facts
+  hosts: iosxe
+  gather_facts: no
+
+  tasks:
+    - name: retrieve ios facts
+      cisco.ios.ios_facts:
+        # By default, ios_facts only gathers minimal facts (version, serial number)
+        # Specify gather_subset to collect additional facts like interfaces
+        gather_subset:
+          - interfaces
+
+    - name: display version and serial number
+      debug:
+        msg: "The IOS version is: {{ ansible_net_version }} and the SN is: {{ ansible_net_serialnum }}"
+
+    - name: print out interface information
+      debug:
+        var: ansible_net_interfaces
